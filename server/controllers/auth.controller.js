@@ -11,10 +11,17 @@ const signin = async (req, res) => {
     }
 
     if (!user.authenticate(req.body.password)) {
-      return res.status(401).json({ error: "Email and password don't match." });
+      return res
+        .status(401)
+        .json({ error: "Email and password don't match." });
     }
 
-    const token = jwt.sign({ _id: user._id }, config.jwtSecret);
+    // include role in the token
+    const token = jwt.sign(
+      { _id: user._id, role: user.role },
+      config.jwtSecret
+    );
+
     res.cookie("t", token, { expire: new Date() + 9999 });
 
     return res.json({
@@ -23,6 +30,7 @@ const signin = async (req, res) => {
         _id: user._id,
         name: user.name,
         email: user.email,
+        role: user.role,  
       },
     });
   } catch (err) {
@@ -34,8 +42,8 @@ const signout = (req, res) => {
   res.clearCookie("t", {
     path: "/",
     httpOnly: true,
-    sameSite: "Lax", 
-    secure: process.env.NODE_ENV === "production", // secure cookies in prod
+    sameSite: "Lax",
+    secure: process.env.NODE_ENV === "production",
   });
   return res.status(200).json({ message: "signed out" });
 };
@@ -46,6 +54,7 @@ const requireSignin = expressjwt({
   userProperty: "auth",
 });
 
+// normal "owner" check
 const hasAuthorization = (req, res, next) => {
   const authorized =
     req.profile && req.auth && req.profile._id.toString() === req.auth._id;
@@ -55,4 +64,12 @@ const hasAuthorization = (req, res, next) => {
   next();
 };
 
-export default { signin, signout, requireSignin, hasAuthorization };
+// admin check
+const isAdmin = (req, res, next) => {
+  if (req.auth && req.auth.role === "admin") {
+    return next();
+  }
+  return res.status(403).json({ error: "Admin access required" });
+};
+
+export default { signin, signout, requireSignin, hasAuthorization, isAdmin };

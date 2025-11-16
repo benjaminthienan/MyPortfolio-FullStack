@@ -1,174 +1,164 @@
-/*
-  File: Contact.jsx
-  Student: Benjamin Nguyen
-  StudentID: 301468048
-  Date: Sept 26, 2025
-  Description: Contact page – includes contact info and a form for basic user input.
-*/
-
-import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useState } from "react"
+import { apiCreateContact } from "../api"
+import { useAuth } from "../context/AuthContext"   
 
 export default function Contact() {
-  const navigate = useNavigate()
+  const { isAdmin } = useAuth()                   
+
   const [form, setForm] = useState({
-    firstName: '',
-    lastName: '',
-    phone: '',
-    email: '',
-    message: ''
+    firstname: "",
+    lastname: "",
+    email: "",
+    contactNumber: "",
+    message: "",
   })
 
-  function handleChange(e) {
-    const { name, value } = e.target
-    setForm(prev => ({ ...prev, [name]: value }))
+  const [status, setStatus] = useState("")
+  const [error, setError] = useState("")
+
+  const handleChange = (e) => {
+    setForm({ ...form, [e.target.name]: e.target.value })
   }
 
-  function handleSubmit(e) {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    console.log('Contact form submission:', form)
+    setStatus("")
+    setError("")
 
-    alert('Thanks! Your message was recorded. Returning to Home.')
+    try {
+      await apiCreateContact({
+        firstname: form.firstname,
+        lastname: form.lastname,
+        email: form.email,
+        message: form.message,
+        contactNumber: form.contactNumber,
+      })
 
-    navigate('/')
+      setStatus("Thank you for reaching out! Your message has been sent.")
+      setForm({
+        firstname: "",
+        lastname: "",
+        email: "",
+        contactNumber: "",
+        message: "",
+      })
+    } catch (err) {
+      setError(err.message)
+    }
   }
 
   return (
-    <section style={{ maxWidth: 1100, margin: '60px auto', padding: '0 16px' }}>
-      <h2 style={{ fontSize: '2rem', marginBottom: 20, color: '#1e3a8a', textAlign: 'center' }}>
+    <section
+      style={{
+        maxWidth: 720,
+        margin: "60px auto",
+        padding: 24,
+        background: "#ffffff",
+        borderRadius: 12,
+        boxShadow: "0 4px 12px rgba(0,0,0,0.08)",
+      }}
+    >
+      <h2 style={{ fontSize: "2rem", marginBottom: 16, color: "#1e3a8a" }}>
         Contact Me
       </h2>
 
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: '1fr 1fr',
-          gap: 20,
-        }}
-      >
-        <aside
-          style={{
-            background: '#fff',
-            borderRadius: 12,
-            padding: 20,
-            boxShadow: '0 4px 12px rgba(0,0,0,0.08)',
-            display: 'grid',
-            gap: 12,
-            height: 'fit-content'
-          }}
-        >
-          <h3 style={{ margin: 0, color: '#0f172a' }}>Get in touch</h3>
-          <p style={{ margin: 0, color: '#475569' }}>
-            I’m open to class projects, collaboration, and learning opportunities.
-          </p>
-          <div style={{ marginTop: 8, display: 'grid', gap: 8 }}>
-            <div><strong>Email:</strong> <a href="mailto:tngu1205@my.centennialcollege.ca">tngu1205@my.centennialcollege.ca</a></div>
-            <div><strong>Phone:</strong> (647) 629-4719</div>
-            <div><strong>Location:</strong> Toronto, ON</div>
-          </div>
-        </aside>
+      <div style={{ marginBottom: 20, color: "#475569" }}>
+        <p>Email: benjamin.nguyen@example.com</p>
+        <p>Location: Toronto, ON, Canada</p>
+      </div>
 
+      {isAdmin ? (
         <form
           onSubmit={handleSubmit}
           style={{
-            background: '#fff',
-            borderRadius: 12,
-            padding: 20,
-            boxShadow: '0 4px 12px rgba(0,0,0,0.08)',
-            display: 'grid',
-            gap: 12
+            display: "grid",
+            gap: 12,
+            textAlign: "left",
           }}
         >
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-            <div>
-              <label style={{ display: 'block', marginBottom: 6, color: '#0f172a' }}>First Name</label>
+          <div style={{ display: "flex", gap: 12 }}>
+            <label style={{ flex: 1 }}>
+              First Name
               <input
-                type="text"
-                name="firstName"
-                value={form.firstName}
+                name="firstname"
+                value={form.firstname}
                 onChange={handleChange}
+                style={{ width: "100%", padding: 8, marginTop: 4 }}
                 required
-                placeholder="First name"
-                style={inputStyle}
               />
-            </div>
-            <div>
-              <label style={{ display: 'block', marginBottom: 6, color: '#0f172a' }}>Last Name</label>
+            </label>
+
+            <label style={{ flex: 1 }}>
+              Last Name
               <input
-                type="text"
-                name="lastName"
-                value={form.lastName}
+                name="lastname"
+                value={form.lastname}
                 onChange={handleChange}
+                style={{ width: "100%", padding: 8, marginTop: 4 }}
                 required
-                placeholder="Last name"
-                style={inputStyle}
               />
-            </div>
+            </label>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-            <div>
-              <label style={{ display: 'block', marginBottom: 6, color: '#0f172a' }}>Contact Number</label>
-              <input
-                type="tel"
-                name="phone"
-                value={form.phone}
-                onChange={handleChange}
-                placeholder="(123) 456-7890"
-                style={inputStyle}
-              />
-            </div>
-            <div>
-              <label style={{ display: 'block', marginBottom: 6, color: '#0f172a' }}>Email Address</label>
-              <input
-                type="email"
-                name="email"
-                value={form.email}
-                onChange={handleChange}
-                required
-                placeholder="email@example.com"
-                style={inputStyle}
-              />
-            </div>
-          </div>
+          <label>
+            Contact Number
+            <input
+              name="contactNumber"
+              value={form.contactNumber}
+              onChange={handleChange}
+              style={{ width: "100%", padding: 8, marginTop: 4 }}
+            />
+          </label>
 
-          <div>
-            <label style={{ display: 'block', marginBottom: 6, color: '#0f172a' }}>Message</label>
+          <label>
+            Email
+            <input
+              type="email"
+              name="email"
+              value={form.email}
+              onChange={handleChange}
+              style={{ width: "100%", padding: 8, marginTop: 4 }}
+              required
+            />
+          </label>
+
+          <label>
+            Message
             <textarea
               name="message"
               value={form.message}
               onChange={handleChange}
-              rows={5}
-              placeholder="Type your message…"
-              style={{ ...inputStyle, resize: 'vertical' }}
+              rows={4}
+              style={{ width: "100%", padding: 8, marginTop: 4, resize: "vertical" }}
+              required
             />
-          </div>
+          </label>
 
           <button
             type="submit"
             style={{
-              padding: '12px 16px',
-              background: '#1e3a8a',
-              color: '#fff',
-              border: 'none',
-              borderRadius: 8,
-              cursor: 'pointer',
-              fontWeight: 600
+              marginTop: 8,
+              padding: "10px 16px",
+              background: "#1e3a8a",
+              color: "#fff",
+              border: "none",
+              borderRadius: 6,
+              cursor: "pointer",
             }}
           >
-            Send Message
+            Send message
           </button>
         </form>
-      </div>
+      ) : (
+        <p style={{ marginTop: 20, color: "#64748b" }}>
+          You can view my contact info, but only admins can submit messages.
+        </p>
+      )}
+
+      {status && (
+        <p style={{ marginTop: 12, color: "#16a34a" }}>{status}</p>
+      )}
+      {error && <p style={{ marginTop: 12, color: "#dc2626" }}>{error}</p>}
     </section>
   )
-}
-
-const inputStyle = {
-  width: '100%',
-  padding: '10px 12px',
-  borderRadius: 8,
-  border: '1px solid #e5e7eb',
-  outline: 'none',
-  boxSizing: 'border-box'
 }

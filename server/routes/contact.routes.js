@@ -1,20 +1,20 @@
 import express from "express";
-import {
-  getAllContacts,
-  getContactById,
-  createContact,
-  updateContact,
-  deleteContact,
-  deleteAllContacts
-} from "../controllers/contact.controller.js";
+import contactCtrl from "../controllers/contact.controller.js";
+import authCtrl from "../controllers/auth.controller.js";
 
 const router = express.Router();
 
-router.get("/", getAllContacts);
-router.get("/:id", getContactById);
-router.post("/", createContact);
-router.put("/:id", updateContact);
-router.delete("/:id", deleteContact);
-router.delete("/", deleteAllContacts);
+router
+  .route("/api/contacts")
+  .get(authCtrl.requireSignin, contactCtrl.list)
+  .post(authCtrl.requireSignin, authCtrl.isAdmin, contactCtrl.create);
+
+router
+  .route("/api/contacts/:contactId")
+  .get(authCtrl.requireSignin, contactCtrl.read)
+  .put(authCtrl.requireSignin, authCtrl.isAdmin, contactCtrl.update)
+  .delete(authCtrl.requireSignin, authCtrl.isAdmin, contactCtrl.remove);
+
+router.param("contactId", contactCtrl.contactByID);
 
 export default router;

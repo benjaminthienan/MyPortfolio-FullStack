@@ -1,11 +1,3 @@
-/*
-  File: Navbar.jsx
-  Student: Benjamin Nguyen
-  StudentID: 301468048
-  Date: Sept 26, 2025
-  Description: Navigation bar – contains logo and links to all site pages.
-*/
-
 import { NavLink } from 'react-router-dom'
 import logo from '../assets/logo.png'
 
@@ -56,6 +48,8 @@ export default function Navbar() {
           <NavLink to="/projects" style={linkStyle}>Projects</NavLink>
           <NavLink to="/services" style={linkStyle}>Services</NavLink>
           <NavLink to="/contact" style={linkStyle}>Contact Me</NavLink>
+          <NavLink to="/signin" style={linkStyle}>Sign In</NavLink>
+          <NavLink to="/signup" style={linkStyle}>Sign Up</NavLink>
         </nav>
       </div>
     </header>

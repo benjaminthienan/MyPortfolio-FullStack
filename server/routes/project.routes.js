@@ -1,20 +1,20 @@
 import express from "express";
-import {
-  getAllProjects,
-  getProjectById,
-  createProject,
-  updateProject,
-  deleteProject,
-  deleteAllProjects
-} from "../controllers/project.controller.js";
+import projectCtrl from "../controllers/project.controller.js";
+import authCtrl from "../controllers/auth.controller.js";
 
 const router = express.Router();
 
-router.get("/", getAllProjects);
-router.get("/:id", getProjectById);
-router.post("/", createProject);
-router.put("/:id", updateProject);
-router.delete("/:id", deleteProject);
-router.delete("/", deleteAllProjects);
+router
+  .route("/api/projects")
+  .get(authCtrl.requireSignin, projectCtrl.list)
+  .post(authCtrl.requireSignin, authCtrl.isAdmin, projectCtrl.create);
+
+router
+  .route("/api/projects/:projectId")
+  .get(authCtrl.requireSignin, projectCtrl.read)
+  .put(authCtrl.requireSignin, authCtrl.isAdmin, projectCtrl.update)
+  .delete(authCtrl.requireSignin, authCtrl.isAdmin, projectCtrl.remove);
+
+router.param("projectId", projectCtrl.projectByID);
 
 export default router;

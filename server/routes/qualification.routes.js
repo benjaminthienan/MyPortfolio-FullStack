@@ -1,20 +1,28 @@
 import express from "express";
-import {
-  getAllQualifications,
-  getQualificationById,
-  createQualification,
-  updateQualification,
-  deleteQualification,
-  deleteAllQualifications
-} from "../controllers/qualification.controller.js";
+import qualificationCtrl from "../controllers/qualification.controller.js";
+import authCtrl from "../controllers/auth.controller.js";
 
 const router = express.Router();
 
-router.get("/", getAllQualifications);
-router.get("/:id", getQualificationById);
-router.post("/", createQualification);
-router.put("/:id", updateQualification);
-router.delete("/:id", deleteQualification);
-router.delete("/", deleteAllQualifications);
+router
+  .route("/api/qualifications")
+  .get(authCtrl.requireSignin, qualificationCtrl.list)
+  .post(authCtrl.requireSignin, authCtrl.isAdmin, qualificationCtrl.create);
+
+router
+  .route("/api/qualifications/:qualificationId")
+  .get(authCtrl.requireSignin, qualificationCtrl.read)
+  .put(
+    authCtrl.requireSignin,
+    authCtrl.isAdmin,
+    qualificationCtrl.update
+  )
+  .delete(
+    authCtrl.requireSignin,
+    authCtrl.isAdmin,
+    qualificationCtrl.remove
+  );
+
+router.param("qualificationId", qualificationCtrl.qualificationByID);
 
 export default router;
