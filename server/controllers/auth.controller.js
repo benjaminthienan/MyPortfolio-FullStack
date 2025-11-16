@@ -34,7 +34,7 @@ const signout = (req, res) => {
   res.clearCookie("t", {
     path: "/",
     httpOnly: true,
-    sameSite: "Lax", // or 'None' if using HTTPS and CORS
+    sameSite: "Lax", 
     secure: process.env.NODE_ENV === "production", // secure cookies in prod
   });
   return res.status(200).json({ message: "signed out" });
