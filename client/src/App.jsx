@@ -12,7 +12,7 @@ import "./App.css"
 export default function App() {
   return (
     <div>
-      <Navbar />
+      <NavBar />
       <main style={{ paddingTop: 80, paddingLeft: 16, paddingRight: 16 }}>
         <Routes>
           <Route path="/" element={<Home />} />
