@@ -53,6 +53,10 @@ export default function About() {
             that sharpen my skills. My goal is to keep growing as a developer while contributing to meaningful work.
           </p>
 
+          <p>
+            this portfolio was updated as part of a continuous integration and deployment demonstration.
+          </p>
+
           <a
             href={resume}
             target="_blank"
