@@ -9,21 +9,12 @@ export async function apiSignup(user) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(user),
   })
-  return res.json()
-}
 
-export const createUser = async (userData) => {
-  try {
-    const res = await fetch("http://localhost:3000/api/users", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(userData)
-    })
-
-    return await res.json()
-  } catch (err) {
-    return { error: err.message }
+  const data = await res.json()
+  if (!res.ok) {
+    throw new Error(data.error || "Signup failed")
   }
+  return data
 }
 
 export async function apiSignin(credentials) {
@@ -31,14 +22,14 @@ export async function apiSignin(credentials) {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(credentials),
-    credentials: "include", // send cookies
+    credentials: "include",
   })
 
   const data = await res.json()
   if (!res.ok) {
     throw new Error(data.error || "Signin failed")
   }
-  return data // { token, user }
+  return data
 }
 
 export async function apiSignout() {
@@ -55,10 +46,10 @@ export async function apiCreateContact(contact) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(contact),
   })
+
   const data = await res.json()
   if (!res.ok) {
     throw new Error(data.error || "Could not submit contact")
   }
   return data
-  
 }
