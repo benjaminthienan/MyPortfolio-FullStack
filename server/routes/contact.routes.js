@@ -15,6 +15,4 @@ router
   .put(authCtrl.requireSignin, authCtrl.isAdmin, contactCtrl.update)
   .delete(authCtrl.requireSignin, authCtrl.isAdmin, contactCtrl.remove);
 
-router.param("contactId", contactCtrl.contactByID);
-
 export default router;

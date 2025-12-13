@@ -56,3 +56,12 @@ export const deleteAllProjects = async (req, res) => {
     res.status(500).json({ message: err.message });
   }
 };
+
+export default {
+  create: createProject,
+  list: getAllProjects,
+  read: getProjectById,
+  update: updateProject,
+  remove: deleteProject,
+  removeAll: deleteAllProjects
+}

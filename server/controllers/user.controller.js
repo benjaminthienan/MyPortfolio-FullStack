@@ -97,3 +97,4 @@ const removeAll = async (req, res) => {
 
 // Export all controller functions
 export default { create, list, read, update, remove, removeAll, userByID };
+

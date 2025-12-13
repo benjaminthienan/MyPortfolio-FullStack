@@ -15,6 +15,5 @@ router
   .put(authCtrl.requireSignin, authCtrl.isAdmin, projectCtrl.update)
   .delete(authCtrl.requireSignin, authCtrl.isAdmin, projectCtrl.remove);
 
-router.param("projectId", projectCtrl.projectByID);
 
 export default router;

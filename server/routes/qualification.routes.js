@@ -23,6 +23,4 @@ router
     qualificationCtrl.remove
   );
 
-router.param("qualificationId", qualificationCtrl.qualificationByID);
-
 export default router;

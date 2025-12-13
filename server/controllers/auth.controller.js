@@ -73,3 +73,4 @@ const isAdmin = (req, res, next) => {
 };
 
 export default { signin, signout, requireSignin, hasAuthorization, isAdmin };
+

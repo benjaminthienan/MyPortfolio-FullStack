@@ -62,3 +62,12 @@ export const deleteAllContacts = async (req, res) => {
     res.status(500).json({ message: err.message });
   }
 };
+
+export default {
+  create: createContact,
+  list: getAllContacts,
+  read: getContactById,
+  update: updateContact,
+  remove: deleteContact,
+  removeAll: deleteAllContacts
+}
